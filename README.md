@@ -43,3 +43,5 @@ one at a time (select the text, Ctrl+Enter). Day-4 tables `stores` and `brands` 
 Moving from drag-and-drop (Tableau) to code made the logic explicit: every filter, grouping and ratio is written
 down and repeatable. Cross-checking the SQL results against the dashboard confirmed both are right.
 
+Background: I took a data fundamentals course in college and am currently working on the Google Data Analytics Certificate. To put that theory into practice, I used AI (Claude) as a mentor to build portfolio projects around a business case starting with Tableau and now SQL. I built the queries for days 1-5 (SELECTs through subqueries and CTEs) myself; for the more advanced window-function queries and final analysis (days 6 and 7), AI helped me write them, and I cross-checked each result against my Tableau dashboard.
+
