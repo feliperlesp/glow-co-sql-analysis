@@ -1,45 +1,49 @@
 /* ============================================================
    SQL: Glow & Co. | Brand Action Performance (2023-2025)
-   Anotações de estudo, dias 1 a 4
+   Minhas anotacoes de estudo - dias 1 a 7
    Banco: glow_co.db   Tabela principal: sales
    Colunas de sales: week_start, year, store, city, state, brand,
             category, event_type, units_sold, gross_sales_brl,
             discounts_brl, net_sales_brl, cogs_brl, new_loyalty_members
-   Tabelas criadas no dia 4: stores (store, city, state)
-                             brands (brand, category)
    ============================================================ */
 
 
 /* ------------------------------------------------------------
-   ORDEM DAS PARTES DE UMA CONSULTA (decore esta ordem)
+ ORDEM DAS PARTES DE UMA CONSULTA SQL (importante lembrar)
 
-   SELECT   o que mostrar
-   FROM     de qual tabela parte
-   JOIN     junta outra tabela, ligando pela coluna em comum (ON)
-   WHERE    filtra LINHAS (antes de agrupar)
-   GROUP BY separa em grupos
-   HAVING   filtra GRUPOS (depois de agrupar)
-   ORDER BY ordena o resultado
-   LIMIT    quantas linhas mostrar
+   SELECT   o que quero ver no resultado
+   FROM     de qual tabela vou pegar os dados
+   JOIN     junta uma tabela com outra
+   WHERE    filtra as linhas
+   GROUP BY separa os dados em grupos
+   HAVING   filtra os grupos depois do GROUP BY
+   ORDER BY coloca os resultados em ordem
+   LIMIT    limita a quantidade de linhas
 
-   Regras que mais deram erro:
+   Algumas coisas que preciso lembrar:
+
    - Texto vai entre aspas simples, escrito igual à tabela: 'Glow & Co. Batel'
    - "Diferente de" é <>        (event_type <> 'None')
    - FROM pede a TABELA (sales), nunca uma coluna (store)
    - GROUP BY usa a coluna que separa os grupos, nunca o resultado de uma conta
    - A divisão acontece antes da subtração: use parênteses
    - ROUND(conta, casas) recebe DOIS valores
-   - A vírgula separa uma coluna da PRÓXIMA: a última coluna não leva vírgula
+   - A vrgula separa uma coluna da PRÓXIMA: a última coluna não leva vírgula
    - Termine cada consulta com ponto e vírgula (;)
    - CREATE TABLE roda uma vez só. Para rodar uma consulta de cada vez,
      selecione o texto dela e use Ctrl+Enter
 
    DOIS TIPOS DE NOME NUMA CONSULTA
-   - Nomes que existem no banco (não dá para inventar, escreva igual):
-     sales, stores, brands, store, brand, category, state, net_sales_brl...
-   - Nomes que VOCÊ escolhe (podem ser trocados à vontade):
-     apelidos de tabela (s, st, b) e apelidos de coluna (o que vem depois
-     de AS, como total_sales, net_margin, action_flag)
+   NOMES DAS TABELAS E APELIDOS
+
+   Existem nomes que ja estao no banco e nao posso mudar:
+   sales, stores, brands, store, brand, category etc.
+
+   E existem nomes que eu mesmo escolho:
+   s, st, b (apelidos das tabelas)
+   total_sales, net_margin etc. (apelidos das colunas)
+
+   Esses nomes depois do AS podem ser escolhidos por mim.
    ------------------------------------------------------------ */
 
 
@@ -48,7 +52,9 @@
    DIA 1: SELECT, WHERE, ORDER BY, LIMIT, DISTINCT
    ============================================================ */
 
--- 1.1 Primeiras 10 linhas da tabela (* = todas as colunas)
+-- O * significa que quero ver todas as colunas.
+-- 1.1 Ver as primeiras 10 linhas da tabela
+
 SELECT *
 FROM sales
 LIMIT 10;
